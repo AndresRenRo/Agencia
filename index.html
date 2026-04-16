@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LÍNEA ROJA® — Agencia SEO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #D41111;
+  --red-dark: #A60D0D;
+  --white: #FAFAF5;
+  --cream: #F5F0E8;
+  --black: #1A1A1A;
+  --checker-size: 12px;
+  --font-display: 'Space Mono', monospace;
+  --font-serif: 'Instrument Serif', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--black);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* ═══════════════ CHECKER PATTERN ═══════════════ */
+.checker-bar {
+  width: 100%;
+  height: var(--checker-size);
+  background-image:
+    repeating-conic-gradient(var(--red) 0% 25%, transparent 0% 50%);
+  background-size: calc(var(--checker-size) * 2) calc(var(--checker-size) * 2);
+}
+
+/* ═══════════════ NAV ═══════════════ */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 3rem;
+  background: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--red);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--red);
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+.logo span { color: var(--black); }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--black);
+  letter-spacing: 2px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--red); }
+.nav-links a:hover::after { width: 100%; }
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 28px;
+  height: 3px;
+  background: var(--red);
+  transition: 0.3s;
+}
+
+/* ═══════════════ HERO ═══════════════ */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 85vh;
+  background: var(--red);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 3rem 4rem 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 0.95;
+  letter-spacing: -3px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  display: block;
+  font-size: 1.1em;
+  color: var(--cream);
+}
+
+.hero-subtitle {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.hero-tags {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.hero-tags span {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255,255,255,0.4);
+  color: var(--white);
+  border-radius: 0;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--red);
+  background: var(--white);
+  padding: 1rem 2rem;
+  text-decoration: none;
+  border: none;
+  transition: all 0.3s;
+  width: fit-content;
+}
+
+.hero-cta:hover {
+  background: var(--black);
+  color: var(--white);
+  transform: translateX(8px);
+}
+
+.hero-cta .arrow { font-size: 1.2rem; transition: transform 0.3s; }
+.hero-cta:hover .arrow { transform: translateX(5px); }
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-graphic {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-graphic .big-letter {
+  font-family: var(--font-display);
+  font-size: 35vw;
+  font-weight: 700;
+  color: rgba(255,255,255,0.06);
+  position: absolute;
+  line-height: 1;
+  user-select: none;
+}
+
+.rotating-text {
+  position: absolute;
+  bottom: 3rem;
+  right: 3rem;
+  width: 120px;
+  height: 120px;
+  animation: spin 15s linear infinite;
+}
+
+.rotating-text text {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  fill: rgba(255,255,255,0.5);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.stats-float {
+  position: absolute;
+  top: 3rem;
+  right: 3rem;
+  background: var(--white);
+  padding: 1.5rem 2rem;
+  z-index: 3;
+}
+
+.stats-float .num {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1;
+}
+
+.stats-float .label {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--black);
+  margin-top: 0.3rem;
+}
+
+/* ═══════════════ MARQUEE ═══════════════ */
+.marquee-section {
+  background: var(--black);
+  padding: 1.2rem 0;
+  overflow: hidden;
+  border-top: 3px solid var(--red);
+  border-bottom: 3px solid var(--red);
+}
+
+.marquee-track {
+  display: flex;
+  animation: marquee 20s linear infinite;
+  width: max-content;
+}
+
+.marquee-track span {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--white);
+  padding: 0 2rem;
+  white-space: nowrap;
+  opacity: 0.6;
+}
+
+.marquee-track span.dot {
+  color: var(--red);
+  opacity: 1;
+  padding: 0 1rem;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ═══════════════ ABOUT ═══════════════ */
+.about {
+  display: grid;
+  grid-template-columns: 0.4fr 0.6fr;
+  gap: 0;
+  min-height: 60vh;
+}
+
+.about-label {
+  background: var(--red);
+  padding: 4rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-label h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  line-height: 1;
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+}
+
+.about-content {
+  padding: 4rem 4rem 4rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--white);
+}
+
+.section-tag {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--red);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-tag::before {
+  content: '';
+  display: inline-block;
+  width: 30px;
+  height: 2px;
+  background: var(--red);
+}
+
+.about-content h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--black);
+  margin-bottom: 1.5rem;
+}
+
+.about-content p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #555;
+  max-width: 550px;
+  margin-bottom: 1rem;
+}
+
+/* ═══════════════ SERVICES ═══════════════ */
+.services {
+  padding: 6rem 4rem;
+  background: var(--white);
+}
+
+.services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.services-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  line-height: 1;
+  color: var(--black);
+}
+
+.services-header h2 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--red);
+  letter-spacing: 0;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 3px solid var(--black);
+}
+
+.service-card {
+  padding: 2.5rem 2rem;
+  border-right: 2px solid var(--black);
+  border-bottom: 2px solid var(--black);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s, color 0.4s;
+  cursor: default;
+}
+
+.service-card:nth-child(3n) { border-right: none; }
+.service-card:nth-child(n+4) { border-bottom: none; }
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--red);
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+}
+
+.service-card:hover::before { transform: translateY(0); }
+.service-card:hover { color: var(--white); }
+.service-card:hover .service-num { color: var(--white); opacity: 0.4; }
+.service-card:hover h4 { color: var(--white); }
+.service-card:hover p { color: rgba(255,255,255,0.8); }
+
+.service-card > * { position: relative; z-index: 1; }
+
+.service-num {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  color: var(--red);
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+}
+
+.service-card h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+  transition: color 0.4s;
+}
+
+.service-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #666;
+  transition: color 0.4s;
+}
+
+/* ═══════════════ NUMBERS ═══════════════ */
+.numbers {
+  background: var(--red);
+  padding: 5rem 4rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  position: relative;
+}
+
+.number-item {
+  text-align: center;
+  padding: 2rem 1rem;
+  border-right: 1px solid rgba(255,255,255,0.15);
+}
+
+.number-item:last-child { border-right: none; }
+
+.number-item .big {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.number-item .desc {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+}
+
+/* ═══════════════ TEAM ═══════════════ */
+.team {
+  padding: 6rem 4rem;
+  background: var(--cream);
+}
+
+.team-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.team-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.team-header h2 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--red);
+  letter-spacing: 0;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+.team-card {
+  background: var(--white);
+  border: 2px solid var(--black);
+  margin: -1px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.team-card:hover {
+  transform: translateY(-8px);
+  z-index: 2;
+  box-shadow: 8px 8px 0 var(--red);
+}
+
+.team-avatar {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.team-avatar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
+}
+
+.team-info {
+  padding: 1.5rem;
+}
+
+.team-info h4 {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.3rem;
+}
+
+.team-info .role {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--red);
+}
+
+.team-info .bio {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 0.8rem;
+  line-height: 1.5;
+}
+
+/* ═══════════════ CTA ═══════════════ */
+.cta-section {
+  background: var(--black);
+  padding: 6rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: 'CONTACTO';
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 15vw;
+  font-weight: 700;
+  color: rgba(255,255,255,0.03);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.cta-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.cta-section h2 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--red);
+  letter-spacing: 0;
+}
+
+.cta-section p {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.5);
+  max-width: 500px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+  position: relative;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--black);
+  background: var(--white);
+  padding: 1.2rem 2.5rem;
+  text-decoration: none;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.cta-btn:hover {
+  background: var(--red);
+  color: var(--white);
+  transform: scale(1.05);
+}
+
+/* ═══════════════ FOOTER ═══════════════ */
+footer {
+  background: var(--black);
+  border-top: 3px solid var(--red);
+  padding: 2rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+footer .footer-logo {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--red);
+}
+
+footer .footer-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+footer .footer-links a {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+footer .footer-links a:hover { color: var(--white); }
+
+footer .copyright {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.3);
+}
+
+/* ═══════════════ ANIMATIONS ═══════════════ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+
+/* 1024px */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; min-height: 70vh; }
+  .hero-visual { display: none; }
+  .hero-content { padding: 3rem; }
+  .about { grid-template-columns: 1fr; }
+  .about-label {
+    padding: 2rem 3rem;
+    writing-mode: initial;
+  }
+  .about-label h2 {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+  .services { padding: 4rem 3rem; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .service-card:nth-child(2n) { border-right: none; }
+  .service-card:nth-child(3) { border-right: 2px solid var(--black); }
+  .service-card { border-bottom: 2px solid var(--black) !important; }
+  .service-card:nth-child(n+5) { border-bottom: none !important; }
+  .numbers { grid-template-columns: repeat(2, 1fr); }
+  .number-item:nth-child(2) { border-right: none; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .team { padding: 4rem 3rem; }
+}
+
+/* 768px */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .menu-toggle { display: flex; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    padding: 2rem;
+    border-bottom: 3px solid var(--red);
+    gap: 1.5rem;
+  }
+  .hero-content { padding: 3rem 1.5rem; }
+  .hero h1 { letter-spacing: -1px; }
+  .stats-float { top: 1.5rem; right: 1.5rem; padding: 1rem 1.2rem; }
+  .stats-float .num { font-size: 1.8rem; }
+  .about-content { padding: 2.5rem 1.5rem; }
+  .about-label { padding: 1.5rem; }
+  .services { padding: 3rem 1.5rem; }
+  .numbers { padding: 3rem 1.5rem; }
+  .team { padding: 3rem 1.5rem; }
+  .cta-section { padding: 4rem 1.5rem; }
+  footer { padding: 1.5rem; flex-direction: column; text-align: center; }
+}
+
+/* 600px */
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card { border-right: none !important; border-bottom: 2px solid var(--black) !important; }
+  .service-card:last-child { border-bottom: none !important; }
+  .numbers { grid-template-columns: 1fr; }
+  .number-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); padding: 1.5rem 1rem; }
+  .number-item:last-child { border-bottom: none; }
+  .team-grid { grid-template-columns: 1fr; }
+}
+
+/* 380px */
+@media (max-width: 380px) {
+  .hero h1 { font-size: 2rem; }
+  .hero-tags span { font-size: 0.55rem; padding: 0.4rem 0.7rem; }
+  .hero-cta { font-size: 0.7rem; padding: 0.8rem 1.5rem; }
+  .checker-bar { --checker-size: 8px; }
+  .services-header h2, .team-header h2 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- CHECKER TOP -->
+<div class="checker-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">LÍNEA ROJA<span>®</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#numbers">Resultados</a></li>
+    <li><a href="#team">Equipo</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-subtitle">SEO / Content / Performance / LATAM & Global</div>
+    <h1>
+      TU MARCA<br>
+      <em>merece ser</em>
+      ENCONTRADA.
+    </h1>
+    <div class="hero-tags">
+      <span>SEO Técnico</span>
+      <span>Content Strategy</span>
+      <span>Link Building</span>
+      <span>Analytics</span>
+    </div>
+    <a href="#contact" class="hero-cta">
+      HABLEMOS <span class="arrow">→</span>
+    </a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-graphic">
+      <span class="big-letter">LR</span>
+    </div>
+    <div class="stats-float">
+      <div class="num">50M+</div>
+      <div class="label">Visitas orgánicas<br>generadas</div>
+    </div>
+    <svg class="rotating-text" viewBox="0 0 120 120">
+      <defs>
+        <path id="circle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/>
+      </defs>
+      <text><textPath href="#circle">SEO • CONTENT • GROWTH • STRATEGY • </textPath></text>
+    </svg>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section class="marquee-section">
+  <div class="marquee-track">
+    <span>iGaming</span><span class="dot">◆</span>
+    <span>Fintech</span><span class="dot">◆</span>
+    <span>Crypto</span><span class="dot">◆</span>
+    <span>E-commerce</span><span class="dot">◆</span>
+    <span>SaaS</span><span class="dot">◆</span>
+    <span>Publishing</span><span class="dot">◆</span>
+    <span>Web3</span><span class="dot">◆</span>
+    <span>Finance</span><span class="dot">◆</span>
+    <span>iGaming</span><span class="dot">◆</span>
+    <span>Fintech</span><span class="dot">◆</span>
+    <span>Crypto</span><span class="dot">◆</span>
+    <span>E-commerce</span><span class="dot">◆</span>
+    <span>SaaS</span><span class="dot">◆</span>
+    <span>Publishing</span><span class="dot">◆</span>
+    <span>Web3</span><span class="dot">◆</span>
+    <span>Finance</span><span class="dot">◆</span>
+  </div>
+</section>
+
+<!-- CHECKER -->
+<div class="checker-bar"></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-label">
+    <h2>ABOUT US</h2>
+  </div>
+  <div class="about-content fade-up">
+    <div class="section-tag">Quiénes Somos</div>
+    <h3>Una agencia SEO nacida en LATAM, pensada para el mundo.</h3>
+    <p>Somos un equipo distribuido de estrategas de contenido, especialistas SEO y escritores con experiencia en industrias de alta competencia: iGaming, crypto, fintech y publishing.</p>
+    <p>Más de 1,800 artículos publicados. Más de 50 millones de visitas orgánicas generadas. Trabajamos con marcas que entienden que el contenido es infraestructura, no decoración.</p>
+  </div>
+</section>
+
+<!-- CHECKER -->
+<div class="checker-bar"></div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header fade-up">
+    <h2>NUESTROS<br><em>Servicios</em></h2>
+    <div class="section-tag">Lo que hacemos</div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-num">001</div>
+      <h4>SEO Técnico</h4>
+      <p>Auditorías de arquitectura, Core Web Vitals, schema markup, crawl optimization y migración sin pérdida de tráfico.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">002</div>
+      <h4>Content Strategy</h4>
+      <p>Estrategia hub-and-spoke, keyword research semántico, calendarios editoriales y producción a escala en ES/EN.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">003</div>
+      <h4>Link Building</h4>
+      <p>Outreach estratégico, guest posting en sitios de autoridad, digital PR y construcción de perfil de enlaces natural.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">004</div>
+      <h4>Redacción SEO</h4>
+      <p>Contenido que rankea y convierte. Artículos, landing pages, reviews y guías optimizadas para intent y EEAT.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">005</div>
+      <h4>Analytics & Reporting</h4>
+      <p>Dashboards personalizados, GSC/GA4 deep-dives, atribución de contenido y reportes ejecutivos mensuales.</p>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-num">006</div>
+      <h4>AI + Workflows</h4>
+      <p>Automatización editorial con Claude API, pipelines de producción AI-assisted, y herramientas internas custom.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="numbers" id="numbers">
+  <div class="number-item fade-up">
+    <div class="big">1,800+</div>
+    <div class="desc">Artículos<br>Publicados</div>
+  </div>
+  <div class="number-item fade-up">
+    <div class="big">50M+</div>
+    <div class="desc">Visitas Orgánicas<br>Generadas</div>
+  </div>
+  <div class="number-item fade-up">
+    <div class="big">ES/EN</div>
+    <div class="desc">Producción<br>Bilingüe</div>
+  </div>
+  <div class="number-item fade-up">
+    <div class="big">24/7</div>
+    <div class="desc">Equipo<br>Distribuido</div>
+  </div>
+</section>
+
+<!-- CHECKER -->
+<div class="checker-bar"></div>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="team-header fade-up">
+    <h2>EL<br><em>Equipo</em></h2>
+    <div class="section-tag">Quiénes somos</div>
+  </div>
+  <div class="team-grid">
+    <div class="team-card fade-up">
+      <div class="team-avatar" style="background: var(--red);">A</div>
+      <div class="team-info">
+        <h4>Andrés</h4>
+        <div class="role">Content Strategy & SEO Lead</div>
+        <div class="bio">Estratega de contenido con background en finanzas. +1,800 artículos. Arquitecto de País Lector.</div>
+      </div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar" style="background: var(--black);">K</div>
+      <div class="team-info">
+        <h4>Kevin</h4>
+        <div class="role">Copywriter & Outreach</div>
+        <div class="bio">Copywriter bilingüe desde Buenos Aires. Especialista en outreach y comunicación de marca.</div>
+      </div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar" style="background: #8B1A1A;">N</div>
+      <div class="team-info">
+        <h4>Nico</h4>
+        <div class="role">Technical SEO</div>
+        <div class="bio">Obsesionado con la arquitectura web, schema markup y hacer que Google entienda tu sitio.</div>
+      </div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar" style="background: #2A2A2A;">M</div>
+      <div class="team-info">
+        <h4>Marto</h4>
+        <div class="role">Link Building & Digital PR</div>
+        <div class="bio">Constructor de relaciones y enlaces. Convierte outreach frío en partnerships orgánicos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2 class="fade-up">¿LISTO PARA<br><em>dominar</em> TU NICHO?</h2>
+  <p class="fade-up">Hablemos de cómo escalar tu tráfico orgánico con una estrategia que combina contenido, técnica y distribución.</p>
+  <a href="mailto:hola@linearoja.com" class="cta-btn fade-up">AGENDA UNA LLAMADA <span class="arrow">→</span></a>
+</section>
+
+<!-- CHECKER -->
+<div class="checker-bar"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LÍNEA ROJA®</div>
+  <ul class="footer-links">
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#services">Servicios</a></li>
+    <li><a href="#team">Equipo</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+  <div class="copyright">© 2026 Línea Roja. Todos los derechos reservados.</div>
+</footer>
+
+<script>
+// Mobile menu
+document.getElementById('menuToggle').addEventListener('click', function() {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// Close menu on link click
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, index * 100);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Counter animation
+function animateCounters() {
+  document.querySelectorAll('.number-item .big').forEach(el => {
+    const text = el.textContent;
+    if (text.includes('+') || text.includes('M')) {
+      // Already showing final value for non-numeric
+    }
+  });
+}
+</script>
+
+</body>
+</html>
